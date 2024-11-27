@@ -15,6 +15,7 @@ It contains the binary gdpr-dump file, configuration files and a php script used
 
         git clone git@bitbucket.org:aligent/gdpr-dump.git gdpr
         cd gdpr-dump
+        
 2. Edit Magento2 version variable in `gdpr.php` script, and if required, add configruation for custom tables into `custom_tables.yml` and uncomment in script
     See the following example:
 
@@ -30,6 +31,7 @@ It contains the binary gdpr-dump file, configuration files and a php script used
 3. Move `gdpr-dump.phar` to `bin`
 
         mv gdpr-dump.phar ../bin
+        
 4. Move `custom_tables.yml` and `gdpr.php` to `etc`
 
         mv custom_tables.yml gdpr.php ../app/etc

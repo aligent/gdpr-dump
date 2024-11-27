@@ -1,29 +1,38 @@
-# README #
+# GDPR Dump
 
-This README would normally document whatever steps are necessary to get your application up and running.
+GDPR-dump is a tool that can be used to obfuscate PII from database dumps.
 
-### What is this repository for? ###
+See https://aligent.atlassian.net/wiki/x/V4B81w for more information about the configuration of this tool 
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+## How to set up
+This repo should be cloned into a Magento codebase. 
 
-### How do I get set up? ###
+It contains the binary gdpr-dump file, configuration files and a php script used to pull database creds from the Adobe Commerce environment. 
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+### Inside project's codebase 
 
-### Contribution guidelines ###
+1. Clone the gdpr repository
 
-* Writing tests
-* Code review
-* Other guidelines
+        git clone git@bitbucket.org:aligent/gdpr-dump.git gdpr
+        cd gdpr-dump
+2. Edit Magento2 version variable in `gdpr.php` script, and if required, add configruation for custom tables into `custom_tables.yml` and uncomment in script
+    See the following example:
 
-### Who do I talk to? ###
+        ...
+        $data = [
+            'extends' => [
+                // 'custom_tables.yml', /// uncomment if configuration for custom_tables.yml is filled 
+                'magento2'
+            ],
+            'version' => '<replace-with-magento2-version>', 
+        ...
 
-* Repo owner or admin
-* Other community or team contact
+3. Move `gdpr-dump.phar` to `bin`
+
+        mv gdpr-dump.phar ../bin
+4. Move `custom_tables.yml` and `gdpr.php` to `etc`
+
+        mv custom_tables.yml gdpr.php ../app/etc
+
+## Obfuscation of custom tables
+The configuration to obfuscate default tables for a Magento Databse are in default_magento2.yml. Any obfuscation configuration for custom tables specific to the codebase needs to be added into the custom.yml file, following https://github.com/Smile-SA/gdpr-dump/wiki/Configuration-File#data-converters

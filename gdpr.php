@@ -34,12 +34,17 @@ $user = $dbConfig['username'];
 $password = $dbConfig['password'];
 $dbName = $dbConfig['path'];
 
+// Extract Magento version
+$output = shell_exec('bin/magento --version');
+preg_match('/Magento CLI\s+([^\s]+)/', $output, $matches);
+$version = $matches[1] ?? '2.4.8';
+
 $data = [
     'extends' => [
-        // 'custom_tables.yml', /// uncomment if configuration for custom_tables.yml is filled 
+        // 'custom_tables.yml', /// uncomment if configuration for custom_tables.yml is filled
         'magento2'
     ],
-    'version' => '<replace-with-magento2-version>',
+    'version' => $version,
     'database' => [
         'host' => $host,
         'user' => $user,

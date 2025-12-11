@@ -1,6 +1,6 @@
 <?php
 
-require '/app/./vendor/autoload.php';
+require 'vendor/autoload.php';
 use Symfony\Component\Yaml\Yaml;
 
 // Retrieve and decode MAGENTO_CLOUD_RELATIONSHIPS
@@ -48,6 +48,6 @@ $data = [
     ],
 ];
 
-$yamlFile = '/app/app/etc/gdpr_config.yml';
+$yamlFile = 'app/etc/gdpr_config.yml';
 
 file_put_contents($yamlFile, Yaml::dump($data, 4, 4));

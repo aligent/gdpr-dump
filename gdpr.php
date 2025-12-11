@@ -1,6 +1,6 @@
 <?php
 
-require '/app/./vendor/autoload.php';
+require 'vendor/autoload.php';
 use Symfony\Component\Yaml\Yaml;
 
 // Retrieve and decode MAGENTO_CLOUD_RELATIONSHIPS
@@ -34,12 +34,17 @@ $user = $dbConfig['username'];
 $password = $dbConfig['password'];
 $dbName = $dbConfig['path'];
 
+// Extract Magento version
+$output = shell_exec('bin/magento --version');
+preg_match('/Magento CLI\s+([^\s]+)/', $output, $matches);
+$version = $matches[1] ?? '2.4.8';
+
 $data = [
     'extends' => [
-        // 'custom_tables.yml', /// uncomment if configuration for custom_tables.yml is filled 
+        // 'custom_tables.yml', /// uncomment if configuration for custom_tables.yml is filled
         'magento2'
     ],
-    'version' => '<replace-with-magento2-version>',
+    'version' => $version,
     'database' => [
         'host' => $host,
         'user' => $user,
@@ -48,6 +53,6 @@ $data = [
     ],
 ];
 
-$yamlFile = '/app/app/etc/gdpr_config.yml';
+$yamlFile = 'app/etc/gdpr_config.yml';
 
 file_put_contents($yamlFile, Yaml::dump($data, 4, 4));

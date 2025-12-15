@@ -1,0 +1,5 @@
+# Default owners
+* @aligent/staff
+
+# DevOps owns files inside .github/
+.github/** @aligent/devops

@@ -51,6 +51,20 @@ $data = [
         'password' => $password,
         'name' => $dbName,
     ],
+    'tables' => [
+        'email_*' => [
+            'truncate' => true,
+        ],
+        'persistent_session' => [
+            'truncate' => true,
+        ],
+        'report*' => [
+            'truncate' => true,
+        ],
+        'session' => [
+            'truncate' => true,
+        ],
+    ],
 ];
 
 $yamlFile = 'app/etc/gdpr_config.yml';

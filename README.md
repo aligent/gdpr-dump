@@ -21,7 +21,7 @@ Some files need to be added into Magento environment - the binary gdpr-dump file
         scp gdpr-dump.phar <ssh-endpoint_of_your_live_environment>:var
 
 
-3. SSH to the environment and run `php app/etc/gdpr.php` to build `./app/etc/gdpr_config.yml`. You might want to update `php app/etc/gdpr.php` to include `custom_tables.yml` if needed. See the next section for the details. 
+3. SSH to the environment and run `php app/etc/gdpr.php` to build `./app/etc/gdpr_config.yml`. You might want to update `php app/etc/gdpr.php` to include `custom_tables.yml` or update stripped table list (uses n98's "@stripped" by default) if needed. See the next section for the details. 
 
 4. Run the binary to dump the objuscated database
 

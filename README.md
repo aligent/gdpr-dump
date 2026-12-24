@@ -11,7 +11,7 @@ Some files need to be added into Magento environment - the binary gdpr-dump file
 
 1. Clone the gdpr repository to a temporary location on your local
 
-        git clone git@bitbucket.org:aligent/gdpr-dump.git gdpr
+        git clone git@github.com:aligent/gdpr-dump.git gdpr
         cd gdpr
 
 2. Upload the files to the live environment (note the `var` not `bin` is chosen only because it's writable.). F
@@ -32,7 +32,7 @@ Some files need to be added into Magento environment - the binary gdpr-dump file
 
 1. Clone the gdpr repository
 
-        git clone git@bitbucket.org:aligent/gdpr-dump.git gdpr
+        git clone git@github.com:aligent/gdpr-dump.git gdpr
         cd gdpr
         
 2. If required, add configruation for custom tables into `custom_tables.yml` and uncomment in `gdpr.php` script
